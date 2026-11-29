@@ -3,9 +3,9 @@
 
 using System.ServiceModel;
 using Autofac.Extras.DynamicProxy;
-using Autofac.Integration.Wcf.Test.Stubs;
+using Autofac.Integration.Wcf.Specification.Test.Stubs;
 
-namespace Autofac.Integration.Wcf.Test.Integration;
+namespace Autofac.Integration.Wcf.Specification.Test;
 
 /// <summary>
 /// Opens a real host for a singleton service configured with interface

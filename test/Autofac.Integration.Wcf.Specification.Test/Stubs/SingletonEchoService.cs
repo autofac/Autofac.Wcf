@@ -3,7 +3,7 @@
 
 using System.ServiceModel;
 
-namespace Autofac.Integration.Wcf.Test.Stubs;
+namespace Autofac.Integration.Wcf.Specification.Test.Stubs;
 
 /// <summary>
 /// Singleton echo service. A single instance serves every call across all

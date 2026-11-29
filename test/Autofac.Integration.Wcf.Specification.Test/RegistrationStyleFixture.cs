@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using System.ServiceModel;
-using Autofac.Integration.Wcf.Test.Stubs;
+using Autofac.Integration.Wcf.Specification.Test.Stubs;
 
-namespace Autofac.Integration.Wcf.Test.Integration;
+namespace Autofac.Integration.Wcf.Specification.Test;
 
 /// <summary>
 /// Exercises the three documented service registration styles (by type, by

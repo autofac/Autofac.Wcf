@@ -3,7 +3,7 @@
 
 using System.ServiceModel;
 
-namespace Autofac.Integration.Wcf.Test;
+namespace Autofac.Integration.Wcf.Specification.Test;
 
 /// <summary>
 /// Tests for the client-side <see cref="RegistrationExtensions.UseWcfSafeRelease"/>

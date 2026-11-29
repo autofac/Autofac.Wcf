@@ -4,7 +4,7 @@
 using System.ServiceModel;
 using System.ServiceModel.Web;
 
-namespace Autofac.Integration.Wcf.Test.Stubs;
+namespace Autofac.Integration.Wcf.Specification.Test.Stubs;
 
 /// <summary>
 /// REST-style contract used to exercise the WebHttp hosting path over a

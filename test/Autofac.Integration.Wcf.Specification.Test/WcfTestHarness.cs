@@ -3,7 +3,7 @@
 
 using System.ServiceModel;
 
-namespace Autofac.Integration.Wcf.Test.Integration;
+namespace Autofac.Integration.Wcf.Specification.Test;
 
 /// <summary>
 /// Helpers for standing up a real WCF <see cref="ServiceHost"/> over a

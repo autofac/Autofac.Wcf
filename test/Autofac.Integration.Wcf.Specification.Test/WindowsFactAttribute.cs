@@ -3,7 +3,7 @@
 
 using System.Runtime.InteropServices;
 
-namespace Autofac.Integration.Wcf.Test;
+namespace Autofac.Integration.Wcf.Specification.Test;
 
 /// <summary>
 /// A <see cref="FactAttribute"/> that only runs on Windows.

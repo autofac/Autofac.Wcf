@@ -5,7 +5,7 @@ using System.ServiceModel;
 using Autofac.Core;
 using Autofac.Util;
 
-namespace Autofac.Integration.Wcf.Test;
+namespace Autofac.Integration.Wcf.Specification.Test;
 
 public class InstanceProviderTests
 {

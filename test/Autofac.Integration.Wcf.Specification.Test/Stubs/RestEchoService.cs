@@ -1,7 +1,7 @@
 ﻿// Copyright (c) Autofac Project. All rights reserved.
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
-namespace Autofac.Integration.Wcf.Test.Stubs;
+namespace Autofac.Integration.Wcf.Specification.Test.Stubs;
 
 /// <summary>
 /// REST echo service that proves constructor injection works through the

@@ -4,9 +4,9 @@
 using System.Net;
 using System.ServiceModel;
 using System.ServiceModel.Web;
-using Autofac.Integration.Wcf.Test.Stubs;
+using Autofac.Integration.Wcf.Specification.Test.Stubs;
 
-namespace Autofac.Integration.Wcf.Test.Integration;
+namespace Autofac.Integration.Wcf.Specification.Test;
 
 /// <summary>
 /// Opens a real <see cref="WebServiceHost"/> via

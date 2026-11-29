@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Autofac.Integration.Wcf", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Autofac.Integration.Wcf.Test", "test\Autofac.Integration.Wcf.Test\Autofac.Integration.Wcf.Test.csproj", "{E3559C55-D387-4620-AC02-6C3098D4A888}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Autofac.Integration.Wcf.Specification.Test", "test\Autofac.Integration.Wcf.Specification.Test\Autofac.Integration.Wcf.Specification.Test.csproj", "{805E039B-0841-5271-9F25-30001F20148B}"
+EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{E9A14D76-26DA-42CC-9F02-3939E3F3E73F}"
 	ProjectSection(SolutionItems) = preProject
 		appveyor.yml = appveyor.yml
@@ -30,6 +32,10 @@ Global
 		{E3559C55-D387-4620-AC02-6C3098D4A888}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E3559C55-D387-4620-AC02-6C3098D4A888}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E3559C55-D387-4620-AC02-6C3098D4A888}.Release|Any CPU.Build.0 = Release|Any CPU
+		{805E039B-0841-5271-9F25-30001F20148B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{805E039B-0841-5271-9F25-30001F20148B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{805E039B-0841-5271-9F25-30001F20148B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{805E039B-0841-5271-9F25-30001F20148B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

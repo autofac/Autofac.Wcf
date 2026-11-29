@@ -3,7 +3,7 @@
 
 using System.ServiceModel;
 
-namespace Autofac.Integration.Wcf.Test.Stubs;
+namespace Autofac.Integration.Wcf.Specification.Test.Stubs;
 
 /// <summary>
 /// Per-session echo service (the WCF default). One instance serves all calls on

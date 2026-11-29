@@ -3,9 +3,9 @@
 
 using System.ServiceModel;
 using System.ServiceModel.Description;
-using Autofac.Integration.Wcf.Test.Stubs;
+using Autofac.Integration.Wcf.Specification.Test.Stubs;
 
-namespace Autofac.Integration.Wcf.Test.Integration;
+namespace Autofac.Integration.Wcf.Specification.Test;
 
 /// <summary>
 /// Opens a real WCF host and pushes messages through the full pipeline,

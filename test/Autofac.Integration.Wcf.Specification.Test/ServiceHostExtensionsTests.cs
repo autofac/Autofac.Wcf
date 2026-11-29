@@ -3,7 +3,7 @@
 
 using System.ServiceModel;
 
-namespace Autofac.Integration.Wcf.Test;
+namespace Autofac.Integration.Wcf.Specification.Test;
 
 public class ServiceHostExtensionsTests
 {
