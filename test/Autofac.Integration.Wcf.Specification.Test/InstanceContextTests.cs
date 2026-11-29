@@ -49,6 +49,24 @@ public class InstanceContextTests
     }
 
     [Fact]
+    public void DisposeDisposesInstancesResolvedFromRegistration()
+    {
+        var builder = new ContainerBuilder();
+        builder.RegisterType<DisposeTracker>();
+        var container = builder.Build();
+        container.ComponentRegistry.TryGetServiceRegistration(new TypedService(typeof(DisposeTracker)), out var registration);
+        var context = new AutofacInstanceContext(container);
+        var disposable = (DisposeTracker)context.ResolveComponent(
+            new ResolveRequest(
+                new TypedService(typeof(DisposeTracker)),
+                registration,
+                Enumerable.Empty<Parameter>()));
+        Assert.False(disposable.IsDisposedPublic);
+        context.Dispose();
+        Assert.True(disposable.IsDisposedPublic);
+    }
+
+    [Fact]
     public void DisposeDisposesResolvedInstances()
     {
         var builder = new ContainerBuilder();
@@ -64,24 +82,6 @@ public class InstanceContextTests
 
         var context = new AutofacInstanceContext(container);
         var disposable = (DisposeTracker)context.Resolve(impData);
-        Assert.False(disposable.IsDisposedPublic);
-        context.Dispose();
-        Assert.True(disposable.IsDisposedPublic);
-    }
-
-    [Fact]
-    public void DisposeDisposesInstancesResolvedFromRegistration()
-    {
-        var builder = new ContainerBuilder();
-        builder.RegisterType<DisposeTracker>();
-        var container = builder.Build();
-        container.ComponentRegistry.TryGetServiceRegistration(new TypedService(typeof(DisposeTracker)), out var registration);
-        var context = new AutofacInstanceContext(container);
-        var disposable = (DisposeTracker)context.ResolveComponent(
-            new ResolveRequest(
-                new TypedService(typeof(DisposeTracker)),
-                registration,
-                Enumerable.Empty<Parameter>()));
         Assert.False(disposable.IsDisposedPublic);
         context.Dispose();
         Assert.True(disposable.IsDisposedPublic);

@@ -8,19 +8,6 @@ namespace Autofac.Integration.Wcf.Test;
 public class AutofacInstanceContextTests
 {
     [Fact]
-    public void Ctor_NullParentScope()
-    {
-        Assert.Throws<ArgumentNullException>(() => new AutofacInstanceContext(null!));
-    }
-
-    [Fact]
-    public void Resolve_NullServiceImplementationData()
-    {
-        var context = new AutofacInstanceContext(new ContainerBuilder().Build());
-        Assert.Throws<ArgumentNullException>(() => context.Resolve(null!));
-    }
-
-    [Fact]
     public void Ctor_ModuleAccessorWithNullModules()
     {
         var builder = new ContainerBuilder();
@@ -38,6 +25,19 @@ public class AutofacInstanceContextTests
         var container = builder.Build();
         var context = new AutofacInstanceContext(container);
         Assert.NotNull(context);
+    }
+
+    [Fact]
+    public void Ctor_NullParentScope()
+    {
+        Assert.Throws<ArgumentNullException>(() => new AutofacInstanceContext(null!));
+    }
+
+    [Fact]
+    public void Resolve_NullServiceImplementationData()
+    {
+        var context = new AutofacInstanceContext(new ContainerBuilder().Build());
+        Assert.Throws<ArgumentNullException>(() => context.Resolve(null!));
     }
 
     public class PerInstanceContextModuleAccessor : IPerInstanceContextModuleAccessor

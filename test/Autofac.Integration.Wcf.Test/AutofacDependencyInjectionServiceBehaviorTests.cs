@@ -9,20 +9,6 @@ namespace Autofac.Integration.Wcf.Test;
 public class AutofacDependencyInjectionServiceBehaviorTests
 {
     [Fact]
-    public void Ctor_NullContainer()
-    {
-        var data = new ServiceImplementationData();
-        Assert.Throws<ArgumentNullException>(() => new AutofacDependencyInjectionServiceBehavior(null!, data));
-    }
-
-    [Fact]
-    public void Ctor_NullServiceImplementationData()
-    {
-        var container = new ContainerBuilder().Build();
-        Assert.Throws<ArgumentNullException>(() => new AutofacDependencyInjectionServiceBehavior(container, null!));
-    }
-
-    [Fact]
     public void ApplyDispatchBehavior_NullServiceDescription()
     {
         var provider = new AutofacDependencyInjectionServiceBehavior(new ContainerBuilder().Build(), new ServiceImplementationData());
@@ -36,6 +22,20 @@ public class AutofacDependencyInjectionServiceBehaviorTests
         var provider = new AutofacDependencyInjectionServiceBehavior(new ContainerBuilder().Build(), new ServiceImplementationData());
         var description = new ServiceDescription();
         Assert.Throws<ArgumentNullException>(() => provider.ApplyDispatchBehavior(description, null!));
+    }
+
+    [Fact]
+    public void Ctor_NullContainer()
+    {
+        var data = new ServiceImplementationData();
+        Assert.Throws<ArgumentNullException>(() => new AutofacDependencyInjectionServiceBehavior(null!, data));
+    }
+
+    [Fact]
+    public void Ctor_NullServiceImplementationData()
+    {
+        var container = new ContainerBuilder().Build();
+        Assert.Throws<ArgumentNullException>(() => new AutofacDependencyInjectionServiceBehavior(container, null!));
     }
 
     private class TestHost : ServiceHostBase

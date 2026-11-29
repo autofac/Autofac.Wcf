@@ -14,6 +14,22 @@ namespace Autofac.Integration.Wcf.Specification.Test;
 public class WcfSafeReleaseTests
 {
     [Fact]
+    public void UseWcfSafeReleaseAbortsAndRethrowsWhenCloseThrowsUnexpectedException()
+    {
+        var channel = new FakeChannel(CommunicationState.Opened) { CloseException = new InvalidOperationException("boom") };
+        using var container = BuildContainerWith(channel);
+
+        // An unexpected exception during close is rethrown after aborting.
+        Assert.Throws<InvalidOperationException>(() =>
+        {
+            using var scope = container.BeginLifetimeScope();
+            scope.Resolve<IFakeChannel>();
+        });
+
+        Assert.True(channel.AbortCalled);
+    }
+
+    [Fact]
     public void UseWcfSafeReleaseAbortsChannelWhoseCloseThrowsCommunicationException()
     {
         var channel = new FakeChannel(CommunicationState.Opened) { CloseException = new CommunicationException() };
@@ -36,22 +52,6 @@ public class WcfSafeReleaseTests
         {
             scope.Resolve<IFakeChannel>();
         }
-
-        Assert.True(channel.AbortCalled);
-    }
-
-    [Fact]
-    public void UseWcfSafeReleaseAbortsAndRethrowsWhenCloseThrowsUnexpectedException()
-    {
-        var channel = new FakeChannel(CommunicationState.Opened) { CloseException = new InvalidOperationException("boom") };
-        using var container = BuildContainerWith(channel);
-
-        // An unexpected exception during close is rethrown after aborting.
-        Assert.Throws<InvalidOperationException>(() =>
-        {
-            using var scope = container.BeginLifetimeScope();
-            scope.Resolve<IFakeChannel>();
-        });
 
         Assert.True(channel.AbortCalled);
     }

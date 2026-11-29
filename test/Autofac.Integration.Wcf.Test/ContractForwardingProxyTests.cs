@@ -19,18 +19,6 @@ public class ContractForwardingProxyTests
     }
 
     [Fact]
-    public void Create_ProxyTypeInspection()
-    {
-        var target = new SingletonService();
-        var proxy = ContractForwardingProxy.Create(typeof(ISingletonService), target);
-
-        // Must implement the contract (so WCF can host it) but not declare its own
-        // ServiceContract (the condition WCF rejects).
-        Assert.IsAssignableFrom<ISingletonService>(proxy);
-        Assert.Empty(proxy.GetType().GetCustomAttributes(typeof(ServiceContractAttribute), false));
-    }
-
-    [Fact]
     public void Create_NullContractInterface()
     {
         Assert.Throws<ArgumentNullException>(() => ContractForwardingProxy.Create(null!, new SingletonService()));
@@ -43,6 +31,18 @@ public class ContractForwardingProxyTests
     }
 
     [Fact]
+    public void Create_ProxyTypeInspection()
+    {
+        var target = new SingletonService();
+        var proxy = ContractForwardingProxy.Create(typeof(ISingletonService), target);
+
+        // Must implement the contract (so WCF can host it) but not declare its own
+        // ServiceContract (the condition WCF rejects).
+        Assert.IsAssignableFrom<ISingletonService>(proxy);
+        Assert.Empty(proxy.GetType().GetCustomAttributes(typeof(ServiceContractAttribute), false));
+    }
+
+    [Fact]
     public void WrapIfNecessary_CleanInstance()
     {
         // A normal instance carries the contract on its interface, not the class,
@@ -51,18 +51,6 @@ public class ContractForwardingProxyTests
         var result = ContractForwardingProxy.WrapIfNecessary(instance, typeof(SingletonService));
 
         Assert.Same(instance, result);
-    }
-
-    [Fact]
-    public void WrapIfNecessary_NullInstance()
-    {
-        Assert.Throws<ArgumentNullException>(() => ContractForwardingProxy.WrapIfNecessary(null!, typeof(SingletonService)));
-    }
-
-    [Fact]
-    public void WrapIfNecessary_NullServiceType()
-    {
-        Assert.Throws<ArgumentNullException>(() => ContractForwardingProxy.WrapIfNecessary(new SingletonService(), null!));
     }
 
     [Fact]
@@ -79,5 +67,17 @@ public class ContractForwardingProxyTests
 
         // Calls still reach the wrapped instance.
         Assert.Equal(1, ((ISingletonService)result).Increment());
+    }
+
+    [Fact]
+    public void WrapIfNecessary_NullInstance()
+    {
+        Assert.Throws<ArgumentNullException>(() => ContractForwardingProxy.WrapIfNecessary(null!, typeof(SingletonService)));
+    }
+
+    [Fact]
+    public void WrapIfNecessary_NullServiceType()
+    {
+        Assert.Throws<ArgumentNullException>(() => ContractForwardingProxy.WrapIfNecessary(new SingletonService(), null!));
     }
 }
