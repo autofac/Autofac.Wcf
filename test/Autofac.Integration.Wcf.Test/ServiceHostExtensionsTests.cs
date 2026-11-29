@@ -5,10 +5,10 @@ using System.ServiceModel;
 
 namespace Autofac.Integration.Wcf.Test;
 
-public class ServiceHostExtensionsFixture
+public class ServiceHostExtensionsTests
 {
     [Fact]
-    public void AddDependencyInjectionBehavior_NullContractType_ThrowsException()
+    public void AddDependencyInjectionBehavior_NullContractType()
     {
         var serviceHost = new ServiceHost(typeof(ServiceType));
         var exception = Assert.Throws<ArgumentNullException>(
@@ -17,7 +17,7 @@ public class ServiceHostExtensionsFixture
     }
 
     [Fact]
-    public void AddDependencyInjectionBehavior_NullContainer_ThrowsException()
+    public void AddDependencyInjectionBehavior_NullContainer()
     {
         var serviceHost = new ServiceHost(typeof(ServiceType));
         var exception = Assert.Throws<ArgumentNullException>(
@@ -26,7 +26,7 @@ public class ServiceHostExtensionsFixture
     }
 
     [Fact]
-    public void AddDependencyInjectionBehavior_NullParameters_ThrowsException()
+    public void AddDependencyInjectionBehavior_NullParameters()
     {
         var serviceHost = new ServiceHost(typeof(ServiceType));
         var exception = Assert.Throws<ArgumentNullException>(
@@ -35,7 +35,7 @@ public class ServiceHostExtensionsFixture
     }
 
     [Fact]
-    public void AddDependencyInjectionBehavior_ContractTypeNotRegistered_ThrowsException()
+    public void AddDependencyInjectionBehavior_ContractTypeNotRegistered()
     {
         var serviceHost = new ServiceHost(typeof(ServiceType));
         var contractType = typeof(IContractType);

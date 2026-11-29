@@ -6,17 +6,17 @@ using System.ServiceModel.Description;
 
 namespace Autofac.Integration.Wcf.Test;
 
-public class AutofacDependencyInjectionServiceBehaviorFixture
+public class AutofacDependencyInjectionServiceBehaviorTests
 {
     [Fact]
-    public void Ctor_RequiresContainer()
+    public void Ctor_NullContainer()
     {
         var data = new ServiceImplementationData();
         Assert.Throws<ArgumentNullException>(() => new AutofacDependencyInjectionServiceBehavior(null!, data));
     }
 
     [Fact]
-    public void Ctor_RequiresServiceImplementationData()
+    public void Ctor_NullServiceImplementationData()
     {
         var container = new ContainerBuilder().Build();
         Assert.Throws<ArgumentNullException>(() => new AutofacDependencyInjectionServiceBehavior(container, null!));

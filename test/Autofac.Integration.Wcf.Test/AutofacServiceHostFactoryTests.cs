@@ -3,6 +3,6 @@
 
 namespace Autofac.Integration.Wcf.Test;
 
-public class AutofacServiceHostFactoryFixture : AutofacHostFactoryFixtureBase<AutofacServiceHostFactory>
+public class AutofacServiceHostFactoryTests : AutofacHostFactoryTests<AutofacServiceHostFactory>
 {
 }

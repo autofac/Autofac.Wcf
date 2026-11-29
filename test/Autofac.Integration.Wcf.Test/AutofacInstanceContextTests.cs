@@ -5,23 +5,23 @@ using Autofac.Core;
 
 namespace Autofac.Integration.Wcf.Test;
 
-public class AutofacInstanceContextFixture
+public class AutofacInstanceContextTests
 {
     [Fact]
-    public void Ctor_RequiresParentScope()
+    public void Ctor_NullParentScope()
     {
         Assert.Throws<ArgumentNullException>(() => new AutofacInstanceContext(null!));
     }
 
     [Fact]
-    public void Resolve_RequiresServiceImplementationData()
+    public void Resolve_NullServiceImplementationData()
     {
         var context = new AutofacInstanceContext(new ContainerBuilder().Build());
         Assert.Throws<ArgumentNullException>(() => context.Resolve(null!));
     }
 
     [Fact]
-    public void Resolve_InstanceContextModulesRegistrationHandlesNullModules()
+    public void Ctor_ModuleAccessorWithNullModules()
     {
         var builder = new ContainerBuilder();
         var accessor = new PerInstanceContextModuleAccessor();
@@ -32,7 +32,7 @@ public class AutofacInstanceContextFixture
     }
 
     [Fact]
-    public void Resolve_InstanceContextRegisteredModulesHandlesResolveOptionalNull()
+    public void Ctor_NoModuleAccessorRegistered()
     {
         var builder = new ContainerBuilder();
         var container = builder.Build();

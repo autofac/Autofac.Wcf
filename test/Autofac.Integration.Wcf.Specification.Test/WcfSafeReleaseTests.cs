@@ -11,10 +11,10 @@ namespace Autofac.Integration.Wcf.Specification.Test;
 /// whose close throws) are aborted instead so a faulted-channel exception does
 /// not mask the real error.
 /// </summary>
-public class UseWcfSafeReleaseFixture
+public class WcfSafeReleaseTests
 {
     [Fact]
-    public void ChannelWhoseCloseThrowsCommunicationException_IsAborted()
+    public void UseWcfSafeReleaseAbortsChannelWhoseCloseThrowsCommunicationException()
     {
         var channel = new FakeChannel(CommunicationState.Opened) { CloseException = new CommunicationException() };
         using (var container = BuildContainerWith(channel))
@@ -28,7 +28,7 @@ public class UseWcfSafeReleaseFixture
     }
 
     [Fact]
-    public void ChannelWhoseCloseThrowsTimeoutException_IsAborted()
+    public void UseWcfSafeReleaseAbortsChannelWhoseCloseThrowsTimeoutException()
     {
         var channel = new FakeChannel(CommunicationState.Opened) { CloseException = new TimeoutException() };
         using (var container = BuildContainerWith(channel))
@@ -41,7 +41,7 @@ public class UseWcfSafeReleaseFixture
     }
 
     [Fact]
-    public void ChannelWhoseCloseThrowsUnexpectedException_IsAbortedAndRethrows()
+    public void UseWcfSafeReleaseAbortsAndRethrowsWhenCloseThrowsUnexpectedException()
     {
         var channel = new FakeChannel(CommunicationState.Opened) { CloseException = new InvalidOperationException("boom") };
         using var container = BuildContainerWith(channel);
@@ -57,7 +57,7 @@ public class UseWcfSafeReleaseFixture
     }
 
     [Fact]
-    public void FaultedChannel_IsAbortedOnRelease()
+    public void UseWcfSafeReleaseAbortsFaultedChannelWithoutClosing()
     {
         var channel = new FakeChannel(CommunicationState.Faulted);
         using (var container = BuildContainerWith(channel))
@@ -72,7 +72,7 @@ public class UseWcfSafeReleaseFixture
     }
 
     [Fact]
-    public void OpenChannel_IsClosedOnRelease()
+    public void UseWcfSafeReleaseClosesOpenChannel()
     {
         var channel = new FakeChannel(CommunicationState.Opened);
         using (var container = BuildContainerWith(channel))

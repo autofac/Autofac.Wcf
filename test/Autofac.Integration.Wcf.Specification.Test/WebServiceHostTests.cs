@@ -13,10 +13,10 @@ namespace Autofac.Integration.Wcf.Specification.Test;
 /// <see cref="AutofacWebServiceHostFactory"/> and issues an HTTP GET to prove the
 /// WebHttp hosting path works and injects dependencies.
 /// </summary>
-public class WebServiceHostFixture
+public class WebServiceHostTests
 {
     [WindowsFact]
-    public void WebServiceHostFactory_ServicesHttpGetRequest()
+    public void WebServiceHostFactoryServicesHttpGetRequest()
     {
         var builder = new ContainerBuilder();
         builder.RegisterInstance(new DependencyActivity());

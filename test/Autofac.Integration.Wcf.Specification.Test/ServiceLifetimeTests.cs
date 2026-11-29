@@ -12,10 +12,10 @@ namespace Autofac.Integration.Wcf.Specification.Test;
 /// verifying lifetime, disposal, and dependency injection for each
 /// <see cref="InstanceContextMode"/>.
 /// </summary>
-public class ServiceLifetimeFixture
+public class ServiceLifetimeTests
 {
     [WindowsFact]
-    public void HostConfigurationAction_AppliesToOpenedHost()
+    public void HostConfigurationActionAppliesToOpenedHost()
     {
         var builder = new ContainerBuilder();
         builder.RegisterInstance(new DependencyActivity());
@@ -54,7 +54,7 @@ public class ServiceLifetimeFixture
     }
 
     [WindowsFact]
-    public void PerCallService_InjectsConstructorDependency()
+    public void PerCallServiceInjectsConstructorDependency()
     {
         var activity = new DependencyActivity();
         var builder = new ContainerBuilder();
@@ -82,7 +82,7 @@ public class ServiceLifetimeFixture
     }
 
     [WindowsFact]
-    public void PerCallService_ResolvesNewInstanceAndDisposesDependencyEachCall()
+    public void PerCallServiceResolvesNewInstanceAndDisposesDependencyEachCall()
     {
         var activity = new DependencyActivity();
         var builder = new ContainerBuilder();
@@ -114,7 +114,7 @@ public class ServiceLifetimeFixture
     }
 
     [WindowsFact]
-    public void PerSessionService_ReusesInstanceForChannelThenDisposes()
+    public void PerSessionServiceReusesInstanceForChannelThenDisposes()
     {
         var activity = new DependencyActivity();
         var builder = new ContainerBuilder();
@@ -146,7 +146,7 @@ public class ServiceLifetimeFixture
     }
 
     [WindowsFact]
-    public void SingletonService_SharesInstanceAcrossCalls()
+    public void SingletonServiceSharesInstanceAcrossCalls()
     {
         var activity = new DependencyActivity();
         var builder = new ContainerBuilder();

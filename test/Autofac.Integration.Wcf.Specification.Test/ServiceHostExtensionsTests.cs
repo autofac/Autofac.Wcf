@@ -21,7 +21,7 @@ public class ServiceHostExtensionsTests
     }
 
     [Fact]
-    public void AddDependencyInjectionBehavior_ContractTypeRegistered_ServiceBehaviorConfigured()
+    public void AddDependencyInjectionBehaviorConfiguresServiceBehaviorForRegisteredContract()
     {
         var builder = new ContainerBuilder();
         builder.Register(c => new ServiceType()).As<IContractType>();
@@ -37,7 +37,7 @@ public class ServiceHostExtensionsTests
     }
 
     [Fact]
-    public void AddDependencyInjectionBehavior_SingleInstanceContextMode_ServiceBehaviorIgnored()
+    public void AddDependencyInjectionBehaviorIgnoresSingleInstanceContextMode()
     {
         var builder = new ContainerBuilder();
         builder.Register(c => new SingletonServiceType()).As<IContractType>();
@@ -53,7 +53,7 @@ public class ServiceHostExtensionsTests
     }
 
     [Fact]
-    public void AddDependencyInjectionBehaviorWithGenericArgument_ContractTypeRegistered_ServiceBehaviorConfigured()
+    public void AddDependencyInjectionBehaviorWithGenericArgumentConfiguresServiceBehaviorForRegisteredContract()
     {
         var builder = new ContainerBuilder();
         builder.Register(c => new ServiceType()).As<IContractType>();

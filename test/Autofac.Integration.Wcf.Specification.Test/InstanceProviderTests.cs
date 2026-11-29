@@ -15,7 +15,7 @@ public class InstanceProviderTests
     }
 
     [Fact]
-    public void LifetimeScopeDisposedWhenExceptionThrownInServiceConstructor()
+    public void GetInstanceDisposesLifetimeScopeWhenServiceConstructorThrows()
     {
         var builder = new ContainerBuilder();
         var released = false;

@@ -7,13 +7,13 @@ using Autofac.Integration.Wcf.Test.Stubs;
 
 namespace Autofac.Integration.Wcf.Test;
 
-public abstract class AutofacHostFactoryFixtureBase<T>
+public abstract class AutofacHostFactoryTests<T>
     where T : AutofacHostFactory, new()
 {
     private readonly Uri[] _dummyEndpoints = { new Uri("http://localhost") };
 
     [Fact]
-    public void NullConstructorStringThrowsException()
+    public void CreateServiceHost_NullConstructorString()
     {
         var factory = new T();
         var exception = Assert.Throws<ArgumentNullException>(() => factory.CreateServiceHost(null!, _dummyEndpoints));
@@ -21,7 +21,7 @@ public abstract class AutofacHostFactoryFixtureBase<T>
     }
 
     [Fact]
-    public void EmptyConstructorStringThrowsException()
+    public void CreateServiceHost_EmptyConstructorString()
     {
         var factory = new T();
         var exception = Assert.Throws<ArgumentException>(() => factory.CreateServiceHost(string.Empty, _dummyEndpoints));
@@ -29,7 +29,7 @@ public abstract class AutofacHostFactoryFixtureBase<T>
     }
 
     [Fact]
-    public void HostsKeyedServices()
+    public void CreateServiceHost_KeyedService()
     {
         var builder = new ContainerBuilder();
         builder.RegisterType<object>().Named<object>("service");
@@ -42,7 +42,7 @@ public abstract class AutofacHostFactoryFixtureBase<T>
     }
 
     [Fact]
-    public void HostsTypedServices()
+    public void CreateServiceHost_TypedService()
     {
         var builder = new ContainerBuilder();
         builder.RegisterType<object>();
@@ -55,7 +55,7 @@ public abstract class AutofacHostFactoryFixtureBase<T>
     }
 
     [Fact]
-    public void HostsTypedServicesAsServices()
+    public void CreateServiceHost_TypedServiceRegisteredAsOtherType()
     {
         var builder = new ContainerBuilder();
         builder.Register(c => "Test").As<object>();
@@ -69,7 +69,7 @@ public abstract class AutofacHostFactoryFixtureBase<T>
     }
 
     [Fact]
-    public void NonSingletonServiceMustNotBeRegisteredAsSingleInstance()
+    public void CreateServiceHost_NonSingletonServiceRegisteredAsSingleInstance()
     {
         var builder = new ContainerBuilder();
         builder.RegisterType<object>().SingleInstance();
@@ -83,7 +83,7 @@ public abstract class AutofacHostFactoryFixtureBase<T>
     }
 
     [Fact]
-    public void HostsSingletonServices()
+    public void CreateServiceHost_SingletonService()
     {
         var builder = new ContainerBuilder();
         builder.RegisterType<SingletonService>().SingleInstance();
@@ -97,7 +97,7 @@ public abstract class AutofacHostFactoryFixtureBase<T>
     }
 
     [Fact]
-    public void HostsSingletonServicesRegisteredWithInterfaceInterceptors()
+    public void CreateServiceHost_SingletonServiceWithInterfaceInterceptors()
     {
         // Issue 31: a SingleInstance service with interface interceptors resolves
         // to a Castle proxy whose type both declares and inherits a
@@ -124,7 +124,7 @@ public abstract class AutofacHostFactoryFixtureBase<T>
     }
 
     [Fact]
-    public void SingletonServiceMustBeRegisteredAsSingleInstance()
+    public void CreateServiceHost_SingletonServiceNotRegisteredAsSingleInstance()
     {
         var builder = new ContainerBuilder();
         builder.RegisterType<SingletonService>().InstancePerDependency();
@@ -139,7 +139,7 @@ public abstract class AutofacHostFactoryFixtureBase<T>
     }
 
     [Fact]
-    public void DetectsUnknownImplementationTypes()
+    public void CreateServiceHost_UnknownImplementationType()
     {
         var builder = new ContainerBuilder();
         builder.Register<IEchoService>(c => new PerCallEchoService(new TrackedDependency(new DependencyActivity()))).Named<object>("service");
@@ -151,7 +151,7 @@ public abstract class AutofacHostFactoryFixtureBase<T>
     }
 
     [Fact]
-    public void DetectsUnknownServiceTypes()
+    public void CreateServiceHost_UnknownServiceType()
     {
         var builder = new ContainerBuilder();
 
@@ -164,7 +164,7 @@ public abstract class AutofacHostFactoryFixtureBase<T>
     }
 
     [Fact]
-    public void ExecutesHostConfigurationActionWhenSet()
+    public void CreateServiceHost_HostConfigurationActionSet()
     {
         try
         {

@@ -6,17 +6,17 @@ using System.Xml;
 
 namespace Autofac.Integration.Wcf.Test;
 
-public class AutofacInstanceProviderFixture
+public class AutofacInstanceProviderTests
 {
     [Fact]
-    public void Ctor_RequiresContainer()
+    public void Ctor_NullContainer()
     {
         var data = new ServiceImplementationData();
         Assert.Throws<ArgumentNullException>(() => new AutofacInstanceProvider(null!, data));
     }
 
     [Fact]
-    public void Ctor_RequiresServiceImplementationData()
+    public void Ctor_NullServiceImplementationData()
     {
         var container = new ContainerBuilder().Build();
         Assert.Throws<ArgumentNullException>(() => new AutofacInstanceProvider(container, null!));

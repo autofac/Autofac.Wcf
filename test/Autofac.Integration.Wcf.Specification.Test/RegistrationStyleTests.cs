@@ -10,10 +10,10 @@ namespace Autofac.Integration.Wcf.Specification.Test;
 /// Exercises the three documented service registration styles (by type, by
 /// interface, by name), each hosting a service that services a real request.
 /// </summary>
-public class RegistrationStyleFixture
+public class RegistrationStyleTests
 {
     [WindowsFact]
-    public void RegisterByInterface_ServicesRequest()
+    public void RegisterByInterfaceServicesRequest()
     {
         var builder = new ContainerBuilder();
         RegisterDependencies(builder);
@@ -24,7 +24,7 @@ public class RegistrationStyleFixture
     }
 
     [WindowsFact]
-    public void RegisterByName_ServicesRequest()
+    public void RegisterByNameServicesRequest()
     {
         var builder = new ContainerBuilder();
         RegisterDependencies(builder);
@@ -37,7 +37,7 @@ public class RegistrationStyleFixture
     }
 
     [WindowsFact]
-    public void RegisterByType_ServicesRequest()
+    public void RegisterByTypeServicesRequest()
     {
         var builder = new ContainerBuilder();
         RegisterDependencies(builder);

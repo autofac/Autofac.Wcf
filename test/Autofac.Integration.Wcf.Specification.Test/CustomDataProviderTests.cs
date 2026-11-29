@@ -11,10 +11,10 @@ namespace Autofac.Integration.Wcf.Specification.Test;
 /// honored end-to-end - the documented extensibility seam that packages such as
 /// Autofac.Multitenant.Wcf build on.
 /// </summary>
-public class CustomDataProviderFixture
+public class CustomDataProviderTests
 {
     [WindowsFact]
-    public void CustomProvider_ControlsHostedServiceAndServicesRequest()
+    public void CustomProviderControlsHostedServiceAndServicesRequest()
     {
         var builder = new ContainerBuilder();
         builder.RegisterInstance(new DependencyActivity());

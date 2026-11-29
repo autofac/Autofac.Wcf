@@ -6,10 +6,10 @@ using Autofac.Integration.Wcf.Test.Stubs;
 
 namespace Autofac.Integration.Wcf.Test;
 
-public class ContractForwardingProxyFixture
+public class ContractForwardingProxyTests
 {
     [Fact]
-    public void Create_ForwardsCallsToTarget()
+    public void Create_CallThroughProxy()
     {
         var target = new SingletonService();
         var proxy = (ISingletonService)ContractForwardingProxy.Create(typeof(ISingletonService), target);
@@ -19,7 +19,7 @@ public class ContractForwardingProxyFixture
     }
 
     [Fact]
-    public void Create_ProxyImplementsContractWithoutDeclaringIt()
+    public void Create_ProxyTypeInspection()
     {
         var target = new SingletonService();
         var proxy = ContractForwardingProxy.Create(typeof(ISingletonService), target);
@@ -31,19 +31,19 @@ public class ContractForwardingProxyFixture
     }
 
     [Fact]
-    public void Create_RequiresContractInterface()
+    public void Create_NullContractInterface()
     {
         Assert.Throws<ArgumentNullException>(() => ContractForwardingProxy.Create(null!, new SingletonService()));
     }
 
     [Fact]
-    public void Create_RequiresTarget()
+    public void Create_NullTarget()
     {
         Assert.Throws<ArgumentNullException>(() => ContractForwardingProxy.Create(typeof(ISingletonService), null!));
     }
 
     [Fact]
-    public void WrapIfNecessary_LeavesCleanInstanceUnwrapped()
+    public void WrapIfNecessary_CleanInstance()
     {
         // A normal instance carries the contract on its interface, not the class,
         // so it is hosted directly.
@@ -54,19 +54,19 @@ public class ContractForwardingProxyFixture
     }
 
     [Fact]
-    public void WrapIfNecessary_RequiresInstance()
+    public void WrapIfNecessary_NullInstance()
     {
         Assert.Throws<ArgumentNullException>(() => ContractForwardingProxy.WrapIfNecessary(null!, typeof(SingletonService)));
     }
 
     [Fact]
-    public void WrapIfNecessary_RequiresServiceType()
+    public void WrapIfNecessary_NullServiceType()
     {
         Assert.Throws<ArgumentNullException>(() => ContractForwardingProxy.WrapIfNecessary(new SingletonService(), null!));
     }
 
     [Fact]
-    public void WrapIfNecessary_WrapsInstanceThatDeclaresAndInheritsContract()
+    public void WrapIfNecessary_InstanceDeclaresAndInheritsContract()
     {
         // ConflictingContractProxy both declares and inherits ServiceContract,
         // the shape WCF rejects, so it must be wrapped.

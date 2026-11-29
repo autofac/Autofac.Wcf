@@ -43,13 +43,13 @@ public class InstanceContextTests
     }
 
     [Fact]
-    public void Current_NoOperationContext()
+    public void CurrentWithoutOperationContextReturnsNull()
     {
         Assert.Null(AutofacInstanceContext.Current);
     }
 
     [Fact]
-    public void Dispose_InstancesDisposed()
+    public void DisposeDisposesResolvedInstances()
     {
         var builder = new ContainerBuilder();
         builder.RegisterType<DisposeTracker>();
@@ -70,7 +70,7 @@ public class InstanceContextTests
     }
 
     [Fact]
-    public void Dispose_RegistrationInstancesDisposed()
+    public void DisposeDisposesInstancesResolvedFromRegistration()
     {
         var builder = new ContainerBuilder();
         builder.RegisterType<DisposeTracker>();
@@ -88,7 +88,7 @@ public class InstanceContextTests
     }
 
     [Fact]
-    public void Resolve_ResolvesInstanceContextRegisteredModules()
+    public void OperationLifetimeResolvesServicesFromPerInstanceContextModules()
     {
         var builder = new ContainerBuilder();
         var accessor = new PerInstanceContextModuleAccessor

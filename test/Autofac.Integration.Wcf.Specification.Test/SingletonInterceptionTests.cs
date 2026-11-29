@@ -20,7 +20,7 @@ namespace Autofac.Integration.Wcf.Specification.Test;
 /// service contract, which previously broke singleton hosting.
 /// </para>
 /// </remarks>
-public class SingletonInterceptionFixture
+public class SingletonInterceptionTests
 {
     [WindowsFact]
     public void InterceptedSingletonServiceCanBeHostedAndInvoked()
